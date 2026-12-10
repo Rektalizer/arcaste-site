@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcaste — опрос тестеров</title>
+<meta name="description" content="Опрос для тестеров ранней версии Arcaste.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14110e">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Cormorant+SC:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root {
+  --ash: #14110e; --soot: #1d1814; --rule: #3a322a;
+  --bone: #e3d9c0; --bone-dim: #a99f8a; --ember: #d98a3d; --ember-deep: #a4561f;
+  --f-mark: "IM Fell English SC", "Cormorant SC", Georgia, serif;
+  --f-head: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+  --f-body: "Spectral", Georgia, "Times New Roman", serif;
+  --notch: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ash); color: var(--bone); font-family: var(--f-body); font-size: 17px; line-height: 1.55; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+main { max-width: 760px; margin: 0 auto; padding: 48px max(16px, env(safe-area-inset-left, 0px)) 64px max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--ember); }
+.mark { font-family: var(--f-mark); font-size: 1.1rem; letter-spacing: 0.08em; color: var(--bone-dim); text-decoration: none; }
+h1 { font-family: var(--f-head); font-weight: 600; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; margin: 18px 0 10px; }
+.lede { color: var(--bone-dim); margin: 0 0 8px; }
+fieldset { border: 0; margin: 36px 0 0; padding: 0; }
+legend { font-family: var(--f-head); font-weight: 600; font-size: 1.35rem; color: var(--ember); padding: 0; display: flex; align-items: center; gap: 10px; }
+legend::before { content: ""; width: 6px; height: 6px; background: var(--ember); }
+.note { color: var(--bone-dim); font-size: 0.95rem; margin: 10px 0 0; }
+.q { margin-top: 22px; }
+.q > label, .q > .qt { display: block; font-weight: 500; margin-bottom: 4px; }
+.hint { display: block; color: var(--bone-dim); font-size: 0.9rem; margin-bottom: 8px; }
+.req { color: var(--ember); }
+textarea, input[type=text] {
+  width: 100%; font: inherit; color: var(--bone); background: var(--soot);
+  border: 2px solid var(--rule); padding: 10px 12px; border-radius: 0;
+}
+textarea { min-height: 110px; resize: vertical; }
+textarea:focus, input[type=text]:focus { border-color: var(--ember-deep); outline: none; }
+.opts { display: grid; gap: 6px; }
+.opts label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+input[type=radio] { accent-color: var(--ember); margin-top: 0.35em; }
+.grid { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.95rem; }
+.grid th, .grid td { border-bottom: 1px solid var(--rule); padding: 8px 4px; text-align: center; }
+.grid th:first-child, .grid td:first-child { text-align: left; width: 46%; }
+.grid thead th { color: var(--bone-dim); font-weight: 400; font-size: 0.82rem; }
+.scroll { overflow-x: auto; }
+input[type=file] { color: var(--bone-dim); font: inherit; }
+button {
+  margin-top: 40px; font: 600 1.15rem/1 var(--f-head); letter-spacing: 0.04em; color: var(--ash);
+  background: var(--ember); border: 0; padding: 16px 36px; clip-path: var(--notch); cursor: pointer;
+}
+button:hover { background: #e79a4b; }
+.privacy { color: var(--bone-dim); font-size: 0.85rem; margin-top: 18px; }
+.hp { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<main>
+<a class="mark" href="/">Arcaste</a>
+<h1>Опрос тестеров</h1>
+<p class="lede">Спасибо, что сыграли в раннюю версию. Отвечайте как есть: неприятное мне нужнее приятного, правильных ответов нет. Минут пять. Все вопросы, кроме трёх в конце, можно пропустить.</p>
+
+<form action="https://formsubmit.co/arcastegame@gmail.com" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="Arcaste — ответ тестера">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://arcaste.ru/query/thanks.html">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<fieldset>
+<legend>Впечатления</legend>
+<div class="q"><label for="q1">1. Что понравилось больше всего?</label><span class="hint">Назовите конкретное: момент, бой, врага, правку, экран.</span><textarea id="q1" name="1. Понравилось"></textarea></div>
+<div class="q"><label for="q2">2. Что мешало или раздражало?</label><span class="hint">Где это было: какой экран, какой бой, какой враг?</span><textarea id="q2" name="2. Мешало"></textarea></div>
+<div class="q"><label for="q3">3. Что стало понятно сразу, без объяснений?</label><span class="hint">Одна-две вещи.</span><textarea id="q3" name="3. Понятно сразу"></textarea></div>
+<div class="q"><label for="q4">4. Что осталось непонятным?</label><span class="hint">Экран, правило, слово или знак. Если помните, напишите, что подумалось в тот момент.</span><textarea id="q4" name="4. Непонятно"></textarea></div>
+</fieldset>
+
+<fieldset>
+<legend>Понятность</legend>
+<div class="q"><span class="qt">5. Насколько понятно было…</span><span class="hint">1 — совсем непонятно, 5 — полностью понятно.</span>
+<div class="scroll"><table class="grid">
+<thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>не встретилось</th></tr></thead>
+<tbody>
+<tr><td>Бой: что сделает враг и что сделает ваша правка</td><td><input type="radio" name="5. Бой" value="1" aria-label="1"></td><td><input type="radio" name="5. Бой" value="2" aria-label="2"></td><td><input type="radio" name="5. Бой" value="3" aria-label="3"></td><td><input type="radio" name="5. Бой" value="4" aria-label="4"></td><td><input type="radio" name="5. Бой" value="5" aria-label="5"></td><td><input type="radio" name="5. Бой" value="не встретилось" aria-label="не встретилось"></td></tr>
+<tr><td>Правки и станок: как собирать и менять правки</td><td><input type="radio" name="5. Правки" value="1" aria-label="1"></td><td><input type="radio" name="5. Правки" value="2" aria-label="2"></td><td><input type="radio" name="5. Правки" value="3" aria-label="3"></td><td><input type="radio" name="5. Правки" value="4" aria-label="4"></td><td><input type="radio" name="5. Правки" value="5" aria-label="5"></td><td><input type="radio" name="5. Правки" value="не встретилось" aria-label="не встретилось"></td></tr>
+<tr><td>Сомнение: когда оно появляется и что даёт ответ</td><td><input type="radio" name="5. Сомнение" value="1" aria-label="1"></td><td><input type="radio" name="5. Сомнение" value="2" aria-label="2"></td><td><input type="radio" name="5. Сомнение" value="3" aria-label="3"></td><td><input type="radio" name="5. Сомнение" value="4" aria-label="4"></td><td><input type="radio" name="5. Сомнение" value="5" aria-label="5"></td><td><input type="radio" name="5. Сомнение" value="не встретилось" aria-label="не встретилось"></td></tr>
+<tr><td>Карта: что стоит в узлах и как выбирать путь</td><td><input type="radio" name="5. Карта" value="1" aria-label="1"></td><td><input type="radio" name="5. Карта" value="2" aria-label="2"></td><td><input type="radio" name="5. Карта" value="3" aria-label="3"></td><td><input type="radio" name="5. Карта" value="4" aria-label="4"></td><td><input type="radio" name="5. Карта" value="5" aria-label="5"></td><td><input type="radio" name="5. Карта" value="не встретилось" aria-label="не встретилось"></td></tr>
+<tr><td>Хаб: Плита, Йонас, Виски, Архив, кладбище — зачем каждое место</td><td><input type="radio" name="5. Хаб" value="1" aria-label="1"></td><td><input type="radio" name="5. Хаб" value="2" aria-label="2"></td><td><input type="radio" name="5. Хаб" value="3" aria-label="3"></td><td><input type="radio" name="5. Хаб" value="4" aria-label="4"></td><td><input type="radio" name="5. Хаб" value="5" aria-label="5"></td><td><input type="radio" name="5. Хаб" value="не встретилось" aria-label="не встретилось"></td></tr>
+</tbody></table></div></div>
+</fieldset>
+
+<fieldset>
+<legend>Генерация текста</legend>
+<p class="note">Сейчас все тексты в игре написаны вручную. Позже я думаю в нескольких местах поручить текст языковой модели, чтобы он реже повторялся: история Отголоска, хроника забега, Книга машины; возможно, отдельные реплики в бою. Модель работала бы на вашем компьютере: в сеть ничего не уходит, интернет не нужен. Для неё нужна видеокарта; без неё игра осталась бы такой, как сейчас, с написанными текстами. Решение не принято.</p>
+<div class="q"><span class="qt">6. Как вам такие тексты в игре?</span><div class="opts">
+<label><input type="radio" name="6. Генерация" value="скорее хорошо"> скорее хорошо</label>
+<label><input type="radio" name="6. Генерация" value="скорее плохо"> скорее плохо</label>
+<label><input type="radio" name="6. Генерация" value="всё равно, лишь бы текст был хороший"> всё равно, лишь бы текст был хороший</label>
+<label><input type="radio" name="6. Генерация" value="зависит от того, где именно"> зависит от того, где именно</label>
+<label><input type="radio" name="6. Генерация" value="не знаю"> не знаю</label>
+</div></div>
+<div class="q"><label for="q7">7. Почему? Что для вас здесь важно?</label><textarea id="q7" name="7. Почему"></textarea></div>
+<div class="q"><span class="qt">8. На чём играете?</span><span class="hint">Спрашиваю, потому что модели нужна видеокарта.</span><div class="opts">
+<label><input type="radio" name="8. Железо" value="настольный ПК с отдельной видеокартой"> настольный ПК с отдельной видеокартой</label>
+<label><input type="radio" name="8. Железо" value="ноутбук с отдельной видеокартой"> ноутбук с отдельной видеокартой</label>
+<label><input type="radio" name="8. Железо" value="встроенная графика"> встроенная графика, отдельной видеокарты нет</label>
+<label><input type="radio" name="8. Железо" value="не знаю"> не знаю</label>
+</div></div>
+<div class="q"><label for="q8a">Модель видеокарты, если знаете</label><input type="text" id="q8a" name="8а. Видеокарта"></div>
+</fieldset>
+
+<fieldset>
+<legend>Немного статистики</legend>
+<div class="q"><span class="qt">9. Сколько примерно часов в Arcaste? <span class="req">*</span></span><div class="opts">
+<label><input type="radio" name="9. Часы" value="меньше часа" required> меньше часа</label>
+<label><input type="radio" name="9. Часы" value="1–3 часа"> 1–3 часа</label>
+<label><input type="radio" name="9. Часы" value="3–6 часов"> 3–6 часов</label>
+<label><input type="radio" name="9. Часы" value="6–10 часов"> 6–10 часов</label>
+<label><input type="radio" name="9. Часы" value="больше 10 часов"> больше 10 часов</label>
+</div></div>
+<div class="q"><span class="qt">10. Сколько забегов было начато? <span class="req">*</span></span><div class="opts">
+<label><input type="radio" name="10. Забеги" value="1–2" required> 1–2</label>
+<label><input type="radio" name="10. Забеги" value="3–5"> 3–5</label>
+<label><input type="radio" name="10. Забеги" value="6–10"> 6–10</label>
+<label><input type="radio" name="10. Забеги" value="больше 10"> больше 10</label>
+</div></div>
+<div class="q"><span class="qt">11. Докуда дошёл лучший забег? <span class="req">*</span></span><div class="opts">
+<label><input type="radio" name="11. Лучший забег" value="не закончено обучение" required> не закончено обучение</label>
+<label><input type="radio" name="11. Лучший забег" value="смерть до первой элиты"> смерть до первой элиты</label>
+<label><input type="radio" name="11. Лучший забег" value="побеждена хотя бы одна элита"> побеждена хотя бы одна элита</label>
+<label><input type="radio" name="11. Лучший забег" value="до босса"> до босса</label>
+<label><input type="radio" name="11. Лучший забег" value="босс побеждён"> босс побеждён</label>
+</div></div>
+<div class="q"><span class="qt">12. Сколько опыта в карточных рогаликах (Slay the Spire, Monster Train, Balatro и похожие)?</span><div class="opts">
+<label><input type="radio" name="12. Опыт" value="нет"> нет</label>
+<label><input type="radio" name="12. Опыт" value="немного, одна-две игры"> немного, одна-две игры</label>
+<label><input type="radio" name="12. Опыт" value="играю регулярно"> играю регулярно</label>
+<label><input type="radio" name="12. Опыт" value="очень много, сотни часов"> очень много, сотни часов</label>
+</div></div>
+</fieldset>
+
+<fieldset>
+<legend>Логи забегов</legend>
+<div class="q"><label for="q13">13. Архив с логами (необязательно)</label><span class="hint">В игре: Esc → «Собрать логи для разработчика» — на рабочем столе появится файл Arcaste_logs_….zip. В логах только ход забегов и записки, оставленные по F8; имени пользователя, путей и данных о компьютере там нет.</span><input type="file" id="q13" name="attachment" accept=".zip"></div>
+</fieldset>
+
+<button type="submit">Отправить</button>
+<p class="privacy">Ответы приходят мне на почту через сервис FormSubmit и больше никуда не идут. На этой странице нет счётчиков.</p>
+</form>
+</main>
+</body>
+</html>
