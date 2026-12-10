@@ -60,6 +60,10 @@ button {
 button:hover { background: #e79a4b; }
 .privacy { color: var(--bone-dim); font-size: 0.85rem; margin-top: 18px; }
 .hp { position: absolute; left: -9999px; }
+.fail { margin-top: 24px; padding: 16px 18px; background: var(--soot); border-left: 3px solid var(--ember-deep); }
+.fail p { margin: 0 0 10px; }
+.fail button { margin-top: 4px; font-size: 1rem; padding: 12px 24px; }
+button[disabled] { opacity: 0.6; cursor: wait; }
 </style>
 </head>
 <body>
@@ -151,9 +155,71 @@ button:hover { background: #e79a4b; }
 <div class="q"><label for="q13">13. Архив с логами (необязательно)</label><span class="hint">В игре: Esc → «Собрать логи для разработчика» — на рабочем столе появится файл Arcaste_logs_….zip. В логах только ход забегов и записки, оставленные по F8; имени пользователя, путей и данных о компьютере там нет.</span><input type="file" id="q13" name="attachment" accept=".zip"></div>
 </fieldset>
 
-<button type="submit">Отправить</button>
+<button type="submit" id="send">Отправить</button>
+<div id="fail" class="fail" hidden>
+<p><b>Не получилось отправить.</b> Похоже, ваша сеть или браузер не пускают к сервису форм. Ответы не потерялись: они сохранены на этой странице.</p>
+<p>Попробуйте ещё раз чуть позже или из другого браузера. Или скопируйте ответы и пришлите их на <a href="mailto:arcastegame@gmail.com">arcastegame@gmail.com</a>, архив с логами приложите к письму.</p>
+<button type="button" id="copy">Скопировать ответы</button> <span id="copied" class="note" hidden>Скопировано.</span>
+</div>
 <p class="privacy">Ответы приходят мне на почту через сервис FormSubmit и больше никуда не идут. На этой странице нет счётчиков.</p>
 </form>
 </main>
+<script>
+// Sent in the background: a network that drops the form service must not lose the answers.
+// The answers are kept on the page (localStorage) until they are sent.
+(function () {
+  var form = document.querySelector("form");
+  var KEY = "arcaste_query_draft";
+  var fields = function () { return form.querySelectorAll("textarea, input[type=text]:not(.hp), input[type=radio]"); };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    fields().forEach(function (el) {
+      if (el.type === "radio") { if (saved[el.name] === el.value) el.checked = true; }
+      else if (saved[el.name]) el.value = saved[el.name];
+    });
+  } catch (e) {}
+  var keep = function () {
+    try {
+      var d = {};
+      fields().forEach(function (el) { if (el.type !== "radio" || el.checked) d[el.name] = el.value; });
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (e) {}
+  };
+  form.addEventListener("input", keep);
+  form.addEventListener("change", keep);
+  var asText = function () {
+    var out = [];
+    new FormData(form).forEach(function (v, k) {
+      if (k.charAt(0) === "_" || typeof v !== "string" || !v.trim()) return;
+      out.push(k + ": " + v.trim());
+    });
+    return out.join("\n\n");
+  };
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    var btn = document.getElementById("send");
+    btn.disabled = true; btn.textContent = "Отправляю…";
+    document.getElementById("fail").hidden = true;
+    fetch("https://formsubmit.co/ajax/arcastegame@gmail.com", { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (String(j.success) !== "true") throw new Error(j.message || "not sent");
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        location.href = "/query/thanks.html";
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Отправить ещё раз";
+        document.getElementById("fail").hidden = false;
+      });
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var t = asText();
+    var done = function () { document.getElementById("copied").hidden = false; };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { prompt("Скопируйте ответы:", t); });
+    else prompt("Скопируйте ответы:", t);
+  });
+})();
+</script>
 </body>
 </html>
