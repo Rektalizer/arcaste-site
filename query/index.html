@@ -200,6 +200,16 @@ button[disabled] { opacity: 0.6; cursor: wait; }
     if (!form.reportValidity()) return;
     var btn = document.getElementById("send");
     btn.disabled = true; btn.textContent = "Отправляю…";
+    // a logs archive goes only by the plain post (the service's background route refuses files)
+    var file = document.getElementById("q13");
+    if (file.files && file.files.length > 0) {
+      var cap = document.createElement("input");
+      cap.type = "hidden"; cap.name = "_captcha"; cap.value = "false";
+      form.appendChild(cap);
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      form.submit();
+      return;
+    }
     document.getElementById("fail").hidden = true;
     fetch("https://formsubmit.co/ajax/arcastegame@gmail.com", { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
       .then(function (r) { return r.json(); })
